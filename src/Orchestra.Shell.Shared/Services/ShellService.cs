@@ -42,9 +42,6 @@ public partial class ShellService : IShellService
         var entryAssembly = Catel.Reflection.AssemblyHelper.GetRequiredEntryAssembly();
 
         Logger.LogInformation("Starting {Title} v{Version} ({InformationalVersion})", entryAssembly.Title() ?? string.Empty, entryAssembly.Version() ?? string.Empty, entryAssembly.InformationalVersion() ?? string.Empty);
-
-        // Initialize (now we have an application)
-        DotNetPatchHelper.Initialize();
     }
 
     /// <summary>

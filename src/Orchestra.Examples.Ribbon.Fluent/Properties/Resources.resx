@@ -240,6 +240,12 @@
   <data name="Orchestra_Examples_Ribbon_RibbonView_ToggleButton" xml:space="preserve">
     <value>Toggle button</value>
   </data>
+  <data name="Orchestra_Examples_Ribbon_RibbonView_SimulateUnhandledException" xml:space="preserve">
+    <value>Simulate unhandled exception</value>
+  </data>
+  <data name="Orchestra_Examples_Ribbon_RibbonView_SimulateUnhandledExceptionWarning" xml:space="preserve">
+    <value>Raises an unhandled exception to test crash reporting. The application may terminate; save your work first.</value>
+  </data>
   <data name="Orchestra_Examples_Ribbon_RibbonView_Keyboard" xml:space="preserve">
     <value>Keyboard</value>
   </data>

@@ -280,6 +280,11 @@
                                        LargeIcon="{orctheming:FontImage {x:Static ribbonexample:FontAwesome.Desktop}}"
                                        Command="{Binding ShowAllMonitorInfo}" />
 
+                        <fluent:Button Header="{catel:LanguageBinding Orchestra_Examples_Ribbon_RibbonView_SimulateUnhandledException}"
+                                       ToolTip="{catel:LanguageBinding Orchestra_Examples_Ribbon_RibbonView_SimulateUnhandledExceptionWarning}"
+                                       LargeIcon="{orctheming:FontImage {x:Static ribbonexample:FontAwesome.Send}}"
+                                       Click="OnSimulateUnhandledExceptionClick" />
+
                         <fluent:ToggleButton Header="{catel:LanguageBinding Orchestra_Examples_Ribbon_RibbonView_ToggleButton}"
                                              LargeIcon="{orctheming:FontImage {x:Static ribbonexample:FontAwesome.Arrows}}" />
                     </fluent:RibbonGroupBox>

@@ -1,0 +1,213 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xliff version="1.2" xmlns="urn:oasis:names:tc:xliff:document:1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="urn:oasis:names:tc:xliff:document:1.2 xliff-core-1.2-transitional.xsd">
+  <file datatype="xml" source-language="en-US" target-language="es" original="ORCHESTRA.EXAMPLES.RIBBON.FLUENT/PROPERTIES/RESOURCES.RESX">
+    <body>
+      <group id="ORCHESTRA.EXAMPLES.RIBBON.FLUENT/PROPERTIES/RESOURCES.RESX" datatype="resx">
+        <trans-unit id="Orchestra_Examples_Ribbon_ApplicationInit_DelayingSplashScreen" translate="yes" xml:space="preserve">
+          <source>Delaying splash screen for demo purposes</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_ApplicationInit_ImprovingPerformance" translate="yes" xml:space="preserve">
+          <source>Improving performance</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_ApplicationInit_InitializingCommands" translate="yes" xml:space="preserve">
+          <source>Initializing commands</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_DemoHidden_ExecutedMessage" translate="yes" xml:space="preserve">
+          <source>You just executed a hidden command</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_FontSizeSelectorViewModel_Title" translate="yes" xml:space="preserve">
+          <source>Please select the base font size</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_MainView_Aggregate" translate="yes" xml:space="preserve">
+          <source>Aggregate</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_MainView_Controls" translate="yes" xml:space="preserve">
+          <source>Controls</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_MainView_Overlay" translate="yes" xml:space="preserve">
+          <source>Overlay</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonViewModel_SelectProjectDirectory" translate="yes" xml:space="preserve">
+          <source>Select a project directory</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonViewModel_YouHaveChosen" translate="yes" xml:space="preserve">
+          <source>You have chosen {0}</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Apple" translate="yes" xml:space="preserve">
+          <source>Apple</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Computer" translate="yes" xml:space="preserve">
+          <source>Computer</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_CustomControls" translate="yes" xml:space="preserve">
+          <source>Custom controls</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_DemoGroup" translate="yes" xml:space="preserve">
+          <source>Demo group</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Exit" translate="yes" xml:space="preserve">
+          <source>Exit</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Grid" translate="yes" xml:space="preserve">
+          <source>Grid</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_IconsError" translate="yes" xml:space="preserve">
+          <source>Icons - Error</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_IconsExclamation" translate="yes" xml:space="preserve">
+          <source>Icons - Exclamation</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_IconsInformation" translate="yes" xml:space="preserve">
+          <source>Icons - Information</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_IconsQuestion" translate="yes" xml:space="preserve">
+          <source>Icons - Question</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_IconsStop" translate="yes" xml:space="preserve">
+          <source>Icons - Stop</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_IconsWarning" translate="yes" xml:space="preserve">
+          <source>Icons - Warning</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Keyboard" translate="yes" xml:space="preserve">
+          <source>Keyboard</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_MessageBoxDemo" translate="yes" xml:space="preserve">
+          <source>Message box demo</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Ok" translate="yes" xml:space="preserve">
+          <source>Ok</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_OkCancel" translate="yes" xml:space="preserve">
+          <source>Ok/Cancel</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Open" translate="yes" xml:space="preserve">
+          <source>Open</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_OpenDataDirectory" translate="yes" xml:space="preserve">
+          <source>Open data directory...</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_OpenFile" translate="yes" xml:space="preserve">
+          <source>Open...</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Print" translate="yes" xml:space="preserve">
+          <source>Print...</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_ProgressDemo" translate="yes" xml:space="preserve">
+          <source>Progress demo</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_RecentDocuments" translate="yes" xml:space="preserve">
+          <source>Recent documents</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Refresh" translate="yes" xml:space="preserve">
+          <source>Refresh</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_SaveToImage" translate="yes" xml:space="preserve">
+          <source>Save to image...</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Shortcuts" translate="yes" xml:space="preserve">
+          <source>Shortcuts</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_ShowScreenDevices" translate="yes" xml:space="preserve">
+          <source>Show Screen Devices</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Theming" translate="yes" xml:space="preserve">
+          <source>Theming</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_ToggleButton" translate="yes" xml:space="preserve">
+          <source>Toggle button</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_View" translate="yes" xml:space="preserve">
+          <source>View</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Window" translate="yes" xml:space="preserve">
+          <source>Window...</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Windows" translate="yes" xml:space="preserve">
+          <source>Windows</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_Workspace" translate="yes" xml:space="preserve">
+          <source>Workspace</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_YesNo" translate="yes" xml:space="preserve">
+          <source>Yes/No</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_RibbonView_YesNoCancel" translate="yes" xml:space="preserve">
+          <source>Yes/No/Cancel</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_StatusBarViewModel_Title" translate="yes" xml:space="preserve">
+          <source>Status bar title binding</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_StatusBarView_ReceivingAutomaticUpdates" translate="yes" xml:space="preserve">
+          <source>Receiving automatic updates: </source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_StatusBarView_SomeOtherInfo" translate="yes" xml:space="preserve">
+          <source>Some other info</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_UserMessage_AreYouSure" translate="yes" xml:space="preserve">
+          <source>Are you sure you want to close example?</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_UserMessage_ClosingApproved" translate="yes" xml:space="preserve">
+          <source>Closing approved</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_UserMessage_ClosingApprovedMessage" translate="yes" xml:space="preserve">
+          <source>User approved closing the app, closing within 5 seconds</source>
+          <target state="new"></target>
+        </trans-unit>
+        <trans-unit id="Orchestra_Examples_Ribbon_UserMessage_ClosingTitle" translate="yes" xml:space="preserve">
+          <source>Closing</source>
+          <target state="new"></target>
+        </trans-unit>
+      </group>
+    </body>
+  </file>
+</xliff>
