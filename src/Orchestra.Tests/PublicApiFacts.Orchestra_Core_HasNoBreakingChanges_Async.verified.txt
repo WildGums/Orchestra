@@ -178,17 +178,23 @@ namespace Orchestra
         public virtual System.Threading.Tasks.Task BackupAsync() { }
         protected virtual System.Threading.Tasks.Task BackupConfigurationAsync(string configurationFilePath, Catel.IO.ApplicationDataTarget applicationDataTarget) { }
     }
+    public class CrashReportLogger : Catel.IoC.IConstructAtStartup
+    {
+        public CrashReportLogger(Microsoft.Extensions.Logging.ILogger<Orchestra.CrashReportLogger> logger, Orchestra.Logging.LogDirectoryProvider logDirectoryProvider, Catel.ITimeProvider timeProvider, Orc.FileSystem.IDirectoryService directoryService, Orc.FileSystem.IFileService fileService, Catel.Logging.IInMemoryLoggingContainer inMemoryLoggingContainer) { }
+        public virtual void Attach() { }
+        protected virtual void AttachToAppDomain() { }
+        protected virtual void AttachToApplication() { }
+        protected virtual void Cleanup() { }
+        public virtual void Detach() { }
+        protected virtual void DetachFromAppDomain() { }
+        protected virtual void DetachFromApplication() { }
+        public virtual void Initialize() { }
+    }
     public static class DependencyObjectExtensions
     {
         public static T Clone<T>(this T source)
             where T : System.Windows.DependencyObject { }
         public static System.Windows.Window? GetParentWindow(this System.Windows.DependencyObject visualObject) { }
-    }
-    public static class DotNetPatchHelper
-    {
-        public static void Attach() { }
-        public static void Detach() { }
-        public static void Initialize() { }
     }
     public class EnsureStartupService : Orchestra.IEnsureStartupService
     {

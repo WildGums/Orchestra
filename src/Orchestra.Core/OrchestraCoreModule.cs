@@ -30,6 +30,7 @@ public static class OrchestraCoreModule
 
         // Logging
         serviceCollection.TryAddSingleton<LogDirectoryProvider>();
+        serviceCollection.TryAddSingleton<CrashReportLogger>();
 
         // Regular services
         serviceCollection.TryAddSingleton<IChangelogService, ChangelogService>();
@@ -78,8 +79,6 @@ public static class OrchestraCoreModule
         serviceCollection.AddSingleton<IThirdPartyNotice>((x) => new ResourceBasedThirdPartyNotice("ControlzEx", "https://github.com/ControlzEx/ControlzEx/", "Orchestra.Core", "Orchestra", "Resources.ThirdPartyNotices.controlzex.txt"));
 
         serviceCollection.AddSingleton<ILanguageSource>(new LanguageResourceSource("Orchestra.Core", "Orchestra.Properties", "Resources"));
-
-        DotNetPatchHelper.Initialize();
 
         return serviceCollection;
     }

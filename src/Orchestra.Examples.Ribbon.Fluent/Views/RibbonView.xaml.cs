@@ -9,9 +9,18 @@ using Microsoft.Extensions.DependencyInjection;
 
 public partial class RibbonView 
 {
+    [InjectedService]
+    private readonly IAboutService _aboutService;
+
+    private void OnSimulateUnhandledExceptionClick(object sender, RoutedEventArgs e)
+    {
+        // Throw outside a Catel command so the dispatcher receives the unhandled exception.
+        throw new InvalidOperationException("Simulated unhandled exception from the ribbon example.");
+    }
+
     partial void OnInitializedComponent()
     {
-        ribbon.AddAboutButton(IoCContainer.ServiceProvider.GetRequiredService<IAboutService>());
+        ribbon.AddAboutButton(_aboutService);
     }
 
     private void OnLargeDialogClick(object sender, RoutedEventArgs e)

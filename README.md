@@ -74,6 +74,20 @@ A good working knowledge of Inversion of Control (IoC).
 - Themeable splash screen
 - Consistent styling across the whole application
 
+### Crash reports
+
+When `DotNetPatchHelper` handles an unhandled exception, it writes a separate crash report containing the exception and up to five recent first-chance exceptions, with UTC timestamps recorded when each was observed. Reports are written synchronously to the application's roaming data `log` directory via `LogDirectoryProvider`. If the service provider is not available, they are written to `%LOCALAPPDATA%\<application name>\log` instead.
+
+Crash reports begin with the last 10 entries available in Catel's `IInMemoryLoggingContainer`, in their original order, including timestamps, levels, categories, and messages. Capturing application logs requires configuring Catel's in-memory logging provider.
+
+The same exception instance is processed only once, even if both the dispatcher and AppDomain report it. Distinct exception instances still produce separate reports.
+
+During initialization, crash reports last modified more than one calendar month ago are deleted. Other log files and reports exactly one month old are retained. Cleanup failures are logged without preventing startup or cleanup of other reports.
+
+Crash reports can contain sensitive log messages and exception details. File-writing failures are reported through the configured logger and .NET tracing.
+
+In the ribbon example, use **View > Demo group > Simulate unhandled exception** to test crash reporting. This raises an unhandled UI exception and may terminate the application, so save your work first.
+
 ## Orchestra + module features
 
 We purposely designed Orchestra to be a lightweight shell. However you can 'super charge' it with the following open source libraries:
