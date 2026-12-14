@@ -76,7 +76,11 @@ A good working knowledge of Inversion of Control (IoC).
 
 ### Crash reports
 
-When `DotNetPatchHelper` handles an unhandled exception, it writes a separate crash report containing the exception and up to five recent first-chance exceptions, with UTC timestamps recorded when each was observed. Reports are written synchronously to the application's roaming data `log` directory via `LogDirectoryProvider`. If the service provider is not available, they are written to `%LOCALAPPDATA%\<application name>\log` instead.
+When `CrashReportLogger` receives an unhandled dispatcher or AppDomain exception, or an unobserved task exception, it writes a separate crash report containing the exception and up to five recent first-chance exceptions, with UTC timestamps recorded when each was observed. Reports are written synchronously to the application's roaming data `log` directory via `LogDirectoryProvider`, before the exception handler returns.
+
+The logger attaches to the calling thread's dispatcher even when `Application.Current` does not yet exist. Call `Attach()` on each additional UI thread to include its dispatcher. Calling `Attach()` again after application creation also subscribes to application-wide dispatcher exceptions; repeated calls do not create duplicate reports. `Detach()` removes all subscriptions.
+
+Unobserved task exceptions are reported when .NET raises `TaskScheduler.UnobservedTaskException`, usually during garbage collection, not immediately when the task fails. Reporting does not mark exceptions as handled or observed. Native fatal faults, stack overflows, and `Environment.FailFast` can bypass managed exception events and require external crash-dump collection.
 
 Crash reports begin with the last 10 entries available in Catel's `IInMemoryLoggingContainer`, in their original order, including timestamps, levels, categories, and messages. Capturing application logs requires configuring Catel's in-memory logging provider.
 
@@ -86,7 +90,7 @@ During initialization, crash reports last modified more than one calendar month 
 
 Crash reports can contain sensitive log messages and exception details. File-writing failures are reported through the configured logger and .NET tracing.
 
-In the ribbon example, use **View > Demo group > Simulate unhandled exception** to test crash reporting. This raises an unhandled UI exception and may terminate the application, so save your work first.
+In the ribbon example, use **View > Demo group > Simulate unhandled exception** to test crash reporting. This queues a callback that throws an unhandled exception on the dispatcher thread, outside the button's click handler and without a task capturing the exception. It may terminate the application, so save your work first. When debugging, continue past the debugger's exception break to let Orchestra write the crash report.
 
 ## Orchestra + module features
 

@@ -5,10 +5,13 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Reflection;
+using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Threading;
 using Catel;
 using Catel.IoC;
 using Catel.Logging;
@@ -110,6 +113,161 @@ public class CrashReportLoggerFacts
         Assert.That(Regex.Matches(report, Regex.Escape(firstChanceException.ToString())), Has.Count.EqualTo(1));
         var timestamp = DateTimeOffset.ParseExact(match.Groups["time"].Value, "O", CultureInfo.InvariantCulture);
         Assert.That(timestamp, Is.InRange(before, after));
+    }
+
+    [TestCase(false)]
+    [TestCase(true)]
+    public void Dispatcher_Unhandled_Exception_Writes_A_Report_Before_It_Escapes(bool createApplication)
+    {
+        ExceptionDispatchInfo? failure = null;
+        var thread = new Thread(() =>
+        {
+            try
+            {
+                VerifyDispatcherCrash();
+            }
+            catch (Exception exception)
+            {
+                failure = ExceptionDispatchInfo.Capture(exception);
+            }
+        })
+        {
+            IsBackground = true
+        };
+        thread.SetApartmentState(ApartmentState.STA);
+
+        thread.Start();
+
+        Assert.That(thread.Join(TimeSpan.FromSeconds(10)), Is.True, "The dispatcher crash test did not finish.");
+        failure?.Throw();
+
+        void VerifyDispatcherCrash()
+        {
+            var application = createApplication ? new Application() : null;
+            var dispatcher = Dispatcher.CurrentDispatcher;
+            var exception = new InvalidOperationException("Simulated unhandled dispatcher exception");
+            var reportWrittenBeforeReturning = false;
+            var exceptionWasUnhandled = false;
+            var observedException = string.Empty;
+            _helper.Attach();
+            _helper.Attach();
+            dispatcher.UnhandledException += OnUnhandledException;
+
+            try
+            {
+                dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(() =>
+                {
+                    throw exception;
+                }));
+
+                var thrown = Assert.Throws<InvalidOperationException>(() => Dispatcher.PushFrame(new DispatcherFrame()));
+
+                Assert.That(thrown, Is.SameAs(exception));
+                Assert.That(exceptionWasUnhandled, Is.True);
+                Assert.That(reportWrittenBeforeReturning, Is.True);
+                var files = Directory.GetFiles(Path.Combine(_directory, "log"), $"{LogFilePrefixes.CrashReport}-*.log");
+                Assert.That(files, Has.Length.EqualTo(1));
+                Assert.That(File.ReadAllText(files[0]), Does.Contain(observedException));
+            }
+            finally
+            {
+                dispatcher.UnhandledException -= OnUnhandledException;
+                _helper.Detach();
+                application?.Shutdown();
+                dispatcher.InvokeShutdown();
+            }
+
+            void OnUnhandledException(object sender, DispatcherUnhandledExceptionEventArgs e)
+            {
+                exceptionWasUnhandled = !e.Handled && ReferenceEquals(e.Exception, exception);
+                observedException = e.Exception.ToString();
+                var directory = Path.Combine(_directory, "log");
+                reportWrittenBeforeReturning = Directory.Exists(directory)
+                    && Directory.GetFiles(directory, $"{LogFilePrefixes.CrashReport}-*.log").Length == 1;
+            }
+        }
+    }
+
+    [Test]
+    public void Unobserved_Task_Exception_Writes_A_Report_Without_Marking_It_Observed()
+    {
+        var message = $"Unobserved task exception {Guid.NewGuid():N}";
+        var reportWrittenBeforeReturning = false;
+        bool? observedBeforeReporting = null;
+        bool? observedAfterReporting = null;
+        TaskScheduler.UnobservedTaskException += OnBeforeReporting;
+        _helper.Attach();
+        _helper.Attach();
+        TaskScheduler.UnobservedTaskException += OnUnobservedTaskException;
+
+        try
+        {
+            CollectUnobservedTask(message);
+
+            Assert.That(observedBeforeReporting, Is.Not.Null);
+            Assert.That(observedAfterReporting, Is.EqualTo(observedBeforeReporting));
+            Assert.That(reportWrittenBeforeReturning, Is.True);
+            var files = Directory.GetFiles(Path.Combine(_directory, "log"), $"{LogFilePrefixes.CrashReport}-*.log");
+            Assert.That(files, Has.Length.EqualTo(1));
+            Assert.That(File.ReadAllText(files[0]), Does.Contain(message));
+        }
+        finally
+        {
+            TaskScheduler.UnobservedTaskException -= OnBeforeReporting;
+            TaskScheduler.UnobservedTaskException -= OnUnobservedTaskException;
+        }
+
+        void OnBeforeReporting(object? sender, UnobservedTaskExceptionEventArgs e)
+        {
+            if (e.Exception.InnerExceptions.Any(exception => exception.Message == message))
+            {
+                observedBeforeReporting = e.Observed;
+            }
+        }
+
+        void OnUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
+        {
+            if (!e.Exception.InnerExceptions.Any(exception => exception.Message == message))
+            {
+                return;
+            }
+
+            observedAfterReporting = e.Observed;
+            var directory = Path.Combine(_directory, "log");
+            reportWrittenBeforeReturning = Directory.Exists(directory)
+                && Directory.GetFiles(directory, $"{LogFilePrefixes.CrashReport}-*.log").Length == 1;
+        }
+    }
+
+    [Test]
+    public void Detach_Does_Not_Report_Unobserved_Task_Exceptions()
+    {
+        _helper.Attach();
+        _helper.Detach();
+
+        CollectUnobservedTask($"Detached task exception {Guid.NewGuid():N}");
+
+        Assert.That(Directory.Exists(Path.Combine(_directory, "log")), Is.False);
+    }
+
+    private static void CollectUnobservedTask(string message)
+    {
+        var task = CreateUnobservedTask(message);
+        for (var attempt = 0; attempt < 10 && task.IsAlive; attempt++)
+        {
+            GC.Collect();
+            GC.WaitForPendingFinalizers();
+        }
+
+        Assert.That(task.IsAlive, Is.False, "The faulted task was not collected.");
+    }
+
+    [MethodImpl(MethodImplOptions.NoInlining)]
+    private static WeakReference CreateUnobservedTask(string message)
+    {
+        var task = Task.Run(() => throw new InvalidOperationException(message));
+        Assert.That(SpinWait.SpinUntil(() => task.IsCompleted, TimeSpan.FromSeconds(10)), Is.True);
+        return new WeakReference(task);
     }
 
     [Test]
@@ -289,7 +447,7 @@ public class CrashReportLoggerFacts
         Assert.That(File.Exists(oldReport), Is.False);
     }
 
-    private async Task<bool> HandleExceptionAsync(Exception exception, Exception? firstChanceException = null)
+    private Task<bool> HandleExceptionAsync(Exception exception, Exception? firstChanceException = null)
     {
         Assert.That(_helper, Is.InstanceOf<IConstructAtStartup>());
         Assert.That(_serviceProvider.GetRequiredService<CrashReportLogger>(), Is.SameAs(_helper));
@@ -301,9 +459,8 @@ public class CrashReportLoggerFacts
             firstChanceMethod.Invoke(_helper, new object?[] { null, new FirstChanceExceptionEventArgs(firstChanceException) });
         }
 
-        var method = typeof(CrashReportLogger).GetMethod("HandleExceptionAsync", BindingFlags.Instance | BindingFlags.NonPublic);
+        var method = typeof(CrashReportLogger).GetMethod("HandleException", BindingFlags.Instance | BindingFlags.NonPublic);
         Assert.That(method, Is.Not.Null);
-        var task = (Task<bool>)method!.Invoke(_helper, new object[] { exception })!;
-        return await task;
+        return Task.FromResult((bool)method!.Invoke(_helper, new object[] { exception })!);
     }
 }
