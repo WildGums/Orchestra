@@ -1,11 +1,10 @@
 ﻿namespace Orchestra.Examples.Ribbon.Views;
 
 using System;
-using System.Linq;
+using System.Threading.Tasks;
 using System.Windows;
-using System.Windows.Controls;
-using Catel.IoC;
-using Microsoft.Extensions.DependencyInjection;
+using System.Windows.Threading;
+using Catel;
 
 public partial class RibbonView 
 {
@@ -14,8 +13,13 @@ public partial class RibbonView
 
     private void OnSimulateUnhandledExceptionClick(object sender, RoutedEventArgs e)
     {
-        // Throw outside a Catel command so the dispatcher receives the unhandled exception.
-        throw new InvalidOperationException("Simulated unhandled exception from the ribbon example.");
+        // BeginInvoke lets the exception escape the dispatcher instead of capturing it in a task.
+        Dispatcher.BeginInvoke(DispatcherPriority.Normal, new Action(async () =>
+        {
+            await Task.Delay(100);
+
+            throw new InvalidOperationException("Simulated unhandled exception from the ribbon example.");
+        }));
     }
 
     partial void OnInitializedComponent()

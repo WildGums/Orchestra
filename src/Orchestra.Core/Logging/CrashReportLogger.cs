@@ -19,7 +19,7 @@ using Orc.FileSystem;
 using Orchestra.Logging;
 
 /// <summary>
-/// Class that makes sure to inform the user if a bug occurs due to a missing .net patch.
+/// Writes crash reports for unhandled application, dispatcher, and unobserved task exceptions.
 /// </summary>
 public class CrashReportLogger : IConstructAtStartup
 {
@@ -31,9 +31,10 @@ public class CrashReportLogger : IConstructAtStartup
     private readonly IInMemoryLoggingContainer _inMemoryLoggingContainer;
     private readonly Queue<ExceptionInfo> _lastFirstChanceExceptions = new Queue<ExceptionInfo>();
     private readonly HashSet<Exception> _handledExceptions = new HashSet<Exception>(ReferenceEqualityComparer.Instance);
+    private readonly HashSet<Dispatcher> _attachedDispatchers = new HashSet<Dispatcher>();
 
     private bool _isAppDomainInitialized;
-    private bool _isApplicationInitialized;
+    private Application? _application;
     private bool _handledException;
 
 
@@ -52,7 +53,7 @@ public class CrashReportLogger : IConstructAtStartup
     }
 
     /// <summary>
-    /// Initializes the patch helper.
+    /// Initializes crash reporting.
     /// </summary>
     public virtual void Initialize()
     {
@@ -101,16 +102,29 @@ public class CrashReportLogger : IConstructAtStartup
         }
     }
 
+    /// <summary>
+    /// Subscribes to application-wide exceptions and exceptions on the calling thread's dispatcher.
+    /// Call this on each additional UI thread to include its dispatcher.
+    /// </summary>
     public virtual void Attach()
     {
-        AttachToAppDomain();
-        AttachToApplication();
+        lock (_attachedDispatchers)
+        {
+            AttachToAppDomain();
+            AttachToApplication();
+        }
     }
 
+    /// <summary>
+    /// Unsubscribes from all exception events and attached dispatchers.
+    /// </summary>
     public virtual void Detach()
     {
-        DetachFromAppDomain();
-        DetachFromApplication();
+        lock (_attachedDispatchers)
+        {
+            DetachFromAppDomain();
+            DetachFromApplication();
+        }
     }
 
     protected virtual void AttachToAppDomain()
@@ -132,6 +146,7 @@ public class CrashReportLogger : IConstructAtStartup
         var appDomain = AppDomain.CurrentDomain;
         appDomain.UnhandledException += OnAppDomainUnhandledException;
         appDomain.FirstChanceException += OnAppDomainFirstChanceException;
+        TaskScheduler.UnobservedTaskException += OnTaskSchedulerUnobservedTaskException;
     }
 
     protected virtual void DetachFromAppDomain()
@@ -146,6 +161,7 @@ public class CrashReportLogger : IConstructAtStartup
         var appDomain = AppDomain.CurrentDomain;
         appDomain.UnhandledException -= OnAppDomainUnhandledException;
         appDomain.FirstChanceException -= OnAppDomainFirstChanceException;
+        TaskScheduler.UnobservedTaskException -= OnTaskSchedulerUnobservedTaskException;
 
         _isAppDomainInitialized = false;
     }
@@ -157,39 +173,53 @@ public class CrashReportLogger : IConstructAtStartup
             return;
         }
 
-        if (_isApplicationInitialized)
-        {
-            return;
-        }
-
         var application = Application.Current;
-        if (application is not null)
+        if (_application is null && application is not null)
         {
             _logger.LogDebug("Attaching to Application");
 
             application.DispatcherUnhandledException += OnDispatcherUnhandledException;
-            _isApplicationInitialized = true;
+            _application = application;
+        }
+
+        var dispatcher = Dispatcher.CurrentDispatcher;
+        if (dispatcher == _application?.Dispatcher)
+        {
+            return;
+        }
+
+        lock (_attachedDispatchers)
+        {
+            if (_attachedDispatchers.Add(dispatcher))
+            {
+                dispatcher.UnhandledException += OnDispatcherUnhandledException;
+            }
         }
     }
 
     protected virtual void DetachFromApplication()
     {
-        if (!_isApplicationInitialized)
+        lock (_attachedDispatchers)
         {
-            return;
+            foreach (var dispatcher in _attachedDispatchers)
+            {
+                dispatcher.UnhandledException -= OnDispatcherUnhandledException;
+            }
+
+            _attachedDispatchers.Clear();
         }
 
-        var application = Application.Current;
+        var application = _application;
         if (application is not null)
         {
             _logger.LogDebug("Detaching from Application");
 
             application.DispatcherUnhandledException -= OnDispatcherUnhandledException;
-            _isApplicationInitialized = false;
+            _application = null;
         }
     }
 
-    private async void OnAppDomainUnhandledException(object? sender, UnhandledExceptionEventArgs e)
+    private void OnAppDomainUnhandledException(object? sender, UnhandledExceptionEventArgs e)
     {
         _logger.LogDebug("AppDomain unhandled exception");
 
@@ -199,7 +229,7 @@ public class CrashReportLogger : IConstructAtStartup
             return;
         }
 
-        if (!await HandleExceptionAsync((Exception)e.ExceptionObject))
+        if (!HandleException((Exception)e.ExceptionObject))
         {
             _handledException = true;
             Process.GetCurrentProcess().Kill();
@@ -224,7 +254,7 @@ public class CrashReportLogger : IConstructAtStartup
         }
     }
 
-    private async void OnDispatcherUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs e)
+    private void OnDispatcherUnhandledException(object? sender, DispatcherUnhandledExceptionEventArgs e)
     {
         _logger.LogDebug("Dispatcher unhandled exception");
 
@@ -234,17 +264,22 @@ public class CrashReportLogger : IConstructAtStartup
             return;
         }
 
-        if (!await HandleExceptionAsync(e.Exception))
+        if (!HandleException(e.Exception))
         {
             _handledException = true;
             Process.GetCurrentProcess().Kill();
         }
     }
 
-    private async Task<bool> HandleExceptionAsync(Exception ex)
+    private void OnTaskSchedulerUnobservedTaskException(object? sender, UnobservedTaskExceptionEventArgs e)
     {
-        ArgumentNullException.ThrowIfNull(ex);
+        _logger.LogDebug("TaskScheduler unobserved task exception");
 
+        HandleException(e.Exception);
+    }
+
+    private bool HandleException(Exception ex)
+    {
         bool alreadyHandled;
 
         lock (_handledExceptions)
@@ -363,8 +398,6 @@ public class CrashReportLogger : IConstructAtStartup
 
     private void ShowMessage(string content)
     {
-        ArgumentNullException.ThrowIfNull(content);
-
         _logger.LogError(content);
 
         var finalMessage = $"{content}\n\nNote: you can use CTRL + C to copy this message into the clipboard";
