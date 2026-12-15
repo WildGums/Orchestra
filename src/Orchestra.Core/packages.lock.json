@@ -4,9 +4,9 @@
     "net10.0-windows7.0": {
       "Catel.Analyzers": {
         "type": "Direct",
-        "requested": "[7.0.0-alpha0322, )",
-        "resolved": "7.0.0-alpha0322",
-        "contentHash": "4/PrJ7+VKG3ngtntGdJcI9R5mv4Q9lC3AtO3e25i4OyKwB7t1L7qeVno/g/zO+l/brhW8kQ7O0b9ibCLMGEI2Q=="
+        "requested": "[7.0.0, )",
+        "resolved": "7.0.0",
+        "contentHash": "hVqDMJjomAClNuoDGDxPx/i1aQuKhiPKB+SPsE6Si4cGwSJ6+aHsX/Axtg6lD9yo8UC2FxLDGaLTZcy4wYhUPA=="
       },
       "Catel.Fody": {
         "type": "Direct",
@@ -93,14 +93,14 @@
       },
       "Orc.Controls": {
         "type": "Direct",
-        "requested": "[6.1.0, )",
-        "resolved": "6.1.0",
-        "contentHash": "CVzyknBtcwkLIfFf8ASdSMMf0YyXkbBCqWBErhcs9yUhsGbMOHkisFBHly+PwYihYS7SeVu4qGStQA4siJjsRA==",
+        "requested": "[6.1.1, )",
+        "resolved": "6.1.1",
+        "contentHash": "KxjgRqLn7ZKecU83G/dm3ykv9VDfC0h9116Qd1jXu6x2sAay8X1FaAuxNgMXALDqTTjXjUfRCQAAImJn1nL40w==",
         "dependencies": {
           "Orc.Automation": "6.0.1",
           "Orc.FileSystem": "6.0.0",
           "Orc.Serialization.Json": "6.0.0",
-          "Orc.Theming": "6.0.0"
+          "Orc.Theming": "6.1.0"
         }
       },
       "Orc.LogViewer": {
@@ -133,11 +133,11 @@
       },
       "Orc.Theming": {
         "type": "Direct",
-        "requested": "[6.0.0, )",
-        "resolved": "6.0.0",
-        "contentHash": "vtvT+E+R8wVQ3AtjbkH7nF7Rv1svMjCyR1XKpinTAbj87sLtpeyDvpZZluqFIAa75p061U2xKRk3HoWtcX9WnA==",
+        "requested": "[6.1.0, )",
+        "resolved": "6.1.0",
+        "contentHash": "ymcsF8XYjkp3Zh/17Q2h6z4B8ZCUasmVWSm1nykwiIsokYZ0RDzbsgq7mxQHZiomDh9k6fETS6yTy8PB82GB/w==",
         "dependencies": {
-          "Catel.MVVM": "7.0.0",
+          "Catel.MVVM": "7.0.1",
           "ControlzEx": "7.0.4"
         }
       },
@@ -296,9 +296,9 @@
     "net11.0-windows7.0": {
       "Catel.Analyzers": {
         "type": "Direct",
-        "requested": "[7.0.0-alpha0322, )",
-        "resolved": "7.0.0-alpha0322",
-        "contentHash": "4/PrJ7+VKG3ngtntGdJcI9R5mv4Q9lC3AtO3e25i4OyKwB7t1L7qeVno/g/zO+l/brhW8kQ7O0b9ibCLMGEI2Q=="
+        "requested": "[7.0.0, )",
+        "resolved": "7.0.0",
+        "contentHash": "hVqDMJjomAClNuoDGDxPx/i1aQuKhiPKB+SPsE6Si4cGwSJ6+aHsX/Axtg6lD9yo8UC2FxLDGaLTZcy4wYhUPA=="
       },
       "Catel.Fody": {
         "type": "Direct",
@@ -384,14 +384,14 @@
       },
       "Orc.Controls": {
         "type": "Direct",
-        "requested": "[6.1.0, )",
-        "resolved": "6.1.0",
-        "contentHash": "CVzyknBtcwkLIfFf8ASdSMMf0YyXkbBCqWBErhcs9yUhsGbMOHkisFBHly+PwYihYS7SeVu4qGStQA4siJjsRA==",
+        "requested": "[6.1.1, )",
+        "resolved": "6.1.1",
+        "contentHash": "KxjgRqLn7ZKecU83G/dm3ykv9VDfC0h9116Qd1jXu6x2sAay8X1FaAuxNgMXALDqTTjXjUfRCQAAImJn1nL40w==",
         "dependencies": {
           "Orc.Automation": "6.0.1",
           "Orc.FileSystem": "6.0.0",
           "Orc.Serialization.Json": "6.0.0",
-          "Orc.Theming": "6.0.0"
+          "Orc.Theming": "6.1.0"
         }
       },
       "Orc.LogViewer": {
@@ -424,11 +424,11 @@
       },
       "Orc.Theming": {
         "type": "Direct",
-        "requested": "[6.0.0, )",
-        "resolved": "6.0.0",
-        "contentHash": "vtvT+E+R8wVQ3AtjbkH7nF7Rv1svMjCyR1XKpinTAbj87sLtpeyDvpZZluqFIAa75p061U2xKRk3HoWtcX9WnA==",
+        "requested": "[6.1.0, )",
+        "resolved": "6.1.0",
+        "contentHash": "ymcsF8XYjkp3Zh/17Q2h6z4B8ZCUasmVWSm1nykwiIsokYZ0RDzbsgq7mxQHZiomDh9k6fETS6yTy8PB82GB/w==",
         "dependencies": {
-          "Catel.MVVM": "7.0.0",
+          "Catel.MVVM": "7.0.1",
           "ControlzEx": "7.0.4"
         }
       },
