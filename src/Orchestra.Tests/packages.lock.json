@@ -81,9 +81,9 @@
       },
       "NUnit.Analyzers": {
         "type": "Direct",
-        "requested": "[4.15.0, )",
-        "resolved": "4.15.0",
-        "contentHash": "WbZpZI/gmrmTcb8JnP8poJBD4V6hJs2RRIQAmNxQ763t7RktZ/d6xxuU08XAd4K6SpnF0Bm02ADqL2wZ0CNIQA=="
+        "requested": "[4.16.0, )",
+        "resolved": "4.16.0",
+        "contentHash": "W37h4t13kyjHm6xT3+WeH5jA2jnD+HC/pX0z64LrnR6rkxSqK8L/CscS4GGvlM6Mvsq4XWHhYSriY/qLOGFHFQ=="
       },
       "NUnit3TestAdapter": {
         "type": "Direct",
@@ -114,15 +114,15 @@
       },
       "Verify.NUnit": {
         "type": "Direct",
-        "requested": "[33.9.0, )",
-        "resolved": "33.9.0",
-        "contentHash": "Brtu1CnhORdw77z7VyzbhASXLyBmzYom8bHMGsFmR/gVu1Bjndj3eCQ3yzMV+zFqW2d8IItQQH2sqMFPPkI2Eg==",
+        "requested": "[33.9.2, )",
+        "resolved": "33.9.2",
+        "contentHash": "UzCIHGXCosC+sxzTE1Dn/3eJLjOo1VqHXLakc+qyImqu2Pcc+3bsrTcp0j9MJ0q1muKHM/Q7TGKGDp7MJ2grJA==",
         "dependencies": {
           "Argon": "0.38.2",
-          "DiffEngine": "21.2.2",
+          "DiffEngine": "21.2.3",
           "NUnit": "5.0.0",
           "SimpleInfoName": "3.2.1",
-          "Verify": "33.9.0"
+          "Verify": "33.9.2"
         }
       },
       "WpfAnalyzers": {
@@ -169,8 +169,8 @@
       },
       "DiffEngine": {
         "type": "Transitive",
-        "resolved": "21.2.2",
-        "contentHash": "+CDFdqMQ1bSowQ7d8Voi0aOvA6+9R1EIFSqrfzUvMvG/DXijFZW1mtFXnnrShEJ8Q29ER5jyG+j7S/WBaj3e2Q==",
+        "resolved": "21.2.3",
+        "contentHash": "I9Jc4hNWrT3+btXM3KNVDNqGeUtTrpvE1r2X59y2zC3jFPz1jKNGCplubpEhD3e/tBRpKQRMEFPb4BEcVrUFOQ==",
         "dependencies": {
           "EmptyFiles": "8.20.1"
         }
@@ -411,6 +411,7 @@
         "contentHash": "ikX5HrEo/Gs44KKsyHG1oUTibj22Ji1Cb4Bk/XC935SVgJ7Pn0t4cRITVcwffRZz/IkOUOfkZ3P680lSBLsBcA==",
         "dependencies": {
           "Catel.Core": "7.0.0",
+          "System.Diagnostics.PerformanceCounter": "10.0.11",
           "System.Management": "10.0.11"
         }
       },
@@ -428,18 +429,53 @@
         "resolved": "3.2.1",
         "contentHash": "s6wdkw1k6PlFVLU3tNI1z1N7pljbUSQ6bB8RY4WYzdkVSx3w32uFhuRdbxuEcbqgSjf3FZwAlhy/zdfH5NWKrg=="
       },
+      "System.CodeDom": {
+        "type": "Transitive",
+        "resolved": "10.0.11",
+        "contentHash": "v40pNeBoZTYsiVxz+PzyZmmIr2JIhpK4VsFpQqZSZCXa51PDlNXIN2ESm8kDU0voZYVfLhxF9HvmBsxCJmkiRg=="
+      },
+      "System.Configuration.ConfigurationManager": {
+        "type": "Transitive",
+        "resolved": "10.0.11",
+        "contentHash": "vFA8K0xj520MnLp+zkpTmLc3LOGUhkIDxHvhfm8Cr4b+ZVVeAXnfe1+2oixuITbsZfr4ALcU2NrAqQKhooX9yw==",
+        "dependencies": {
+          "System.Diagnostics.EventLog": "10.0.11",
+          "System.Security.Cryptography.ProtectedData": "10.0.11"
+        }
+      },
+      "System.Diagnostics.EventLog": {
+        "type": "Transitive",
+        "resolved": "10.0.11",
+        "contentHash": "QTXEoQBzz00SFWbo7nAg1Ogd4f99lwqcO9uAJ7MYSLEUR28f6As32QktrqG2Fr9cfAfd1GjLyGYspE7Ipj7P6w=="
+      },
+      "System.Diagnostics.PerformanceCounter": {
+        "type": "Transitive",
+        "resolved": "10.0.11",
+        "contentHash": "d48wYN74x0lllGRWHuNht4sYL2tT46PYwfRnIouVwqOaHzArC3DYW4AKrO2Ke0Z0TENnBFyDhHn/WlPeFXiEpg==",
+        "dependencies": {
+          "System.Configuration.ConfigurationManager": "10.0.11"
+        }
+      },
       "System.Management": {
         "type": "Transitive",
         "resolved": "10.0.11",
-        "contentHash": "xyNn8KGbWI88LoUwg3rB8qcpFFST6dr8Ro/qS8GBu2GOwR0v7J82kVFHTiiPtvEKS79VbMTxs/sIKQ+Cq1Zs1g=="
+        "contentHash": "xyNn8KGbWI88LoUwg3rB8qcpFFST6dr8Ro/qS8GBu2GOwR0v7J82kVFHTiiPtvEKS79VbMTxs/sIKQ+Cq1Zs1g==",
+        "dependencies": {
+          "System.CodeDom": "10.0.11"
+        }
+      },
+      "System.Security.Cryptography.ProtectedData": {
+        "type": "Transitive",
+        "resolved": "10.0.11",
+        "contentHash": "PNoxCTPb+Tlux+GJyq4c89ddYdpioVSqfGx8pqOF6shCSKwUNNctXhQtRkCICjbJmGrJJsW8NY52kVYO/b8mlQ=="
       },
       "Verify": {
         "type": "Transitive",
-        "resolved": "33.9.0",
-        "contentHash": "na7ddFBmDy0mJPSXoqjRmfIRg7JbyqUcWN3QtmS3mXSFt/ROKan/eEeSjUkcGr3dt83U0FS/+W7gSkUXhyXd3g==",
+        "resolved": "33.9.2",
+        "contentHash": "D9oKbLlyv9dNFsRMX0io9mt+VSOvpi8ORFPX/WFtSVrX9LczvOTiF0zSyMdfJr5Yn1RCdl2xDZov9SaNefeRoA==",
         "dependencies": {
           "Argon": "0.38.2",
-          "DiffEngine": "21.2.2",
+          "DiffEngine": "21.2.3",
           "SimpleInfoName": "3.2.1"
         }
       },
